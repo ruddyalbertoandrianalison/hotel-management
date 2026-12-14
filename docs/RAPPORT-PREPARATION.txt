@@ -1,0 +1,65 @@
+G0 — Préparation 0.1.0
+Date : 14 décembre 2026
+
+Environnement réel : Linux, Node.js v22.16.0, npm 10.9.2.
+Le cahier exige Node.js 24 LTS. Le script G0 refuse correctement cet environnement.
+Registre npm : tentative npm view hono, échec EAI_AGAIN (DNS indisponible).
+Aucune installation npm ni compilation de l'application complète effectuée.
+Aucun package-lock.json fabriqué. Il sera généré par le script sur un environnement compatible.
+Syntaxe : 15 fichiers TS/TSX analysés par transpileModule TypeScript 5.8.3, aucune erreur de syntaxe. Ce n'est pas un typecheck ni une compilation avec les bibliothèques.
+Imports relatifs : 21 chemins contrôlés, tous présents.
+JSON : fichiers lisibles. Scripts JS/MJS : node --check sans erreur.
+
+Précontrôle SQL indépendant (G0_SQL_REFERENCE=1 node --test tests/sql-preflight.mjs).
+Le moteur SQLite intégré à Node 22 est utilisé seulement pour vérifier les contraintes SQL sans npm. Le pilote de l'application reste better-sqlite3. Les résultats ne prouvent ni une vraie concurrence, ni l'intégration Better Auth, ni D1.
+
+TAP version 13
+# (node:2792) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Conflit de nuit et rollback complet
+ok 1 - Conflit de nuit et rollback complet
+  ---
+  duration_ms: 1.914283
+  type: 'test'
+  ...
+# Subtest: Annulation de preuve libère la nuit
+ok 2 - Annulation de preuve libère la nuit
+  ---
+  duration_ms: 0.622791
+  type: 'test'
+  ...
+# Subtest: Clé d’idempotence unique et montants entiers
+ok 3 - Clé d’idempotence unique et montants entiers
+  ---
+  duration_ms: 0.451425
+  type: 'test'
+  ...
+# Subtest: Stock non négatif et rollback du paiement lié
+ok 4 - Stock non négatif et rollback du paiement lié
+  ---
+  duration_ms: 0.580648
+  type: 'test'
+  ...
+# Subtest: Justificatif binaire et plafond 512 Kio
+ok 5 - Justificatif binaire et plafond 512 Kio
+  ---
+  duration_ms: 1.506132
+  type: 'test'
+  ...
+# Subtest: Migration auth, contrainte de rôle, référence session
+ok 6 - Migration auth, contrainte de rôle, référence session
+  ---
+  duration_ms: 0.898323
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 70.780022
+
+Conclusion : G0 en cours / NO-GO pour G1. Le contrôle complet reste à exécuter sur Windows avec Node 24. Aucun déploiement ni création de compte effectué. Les versions directes proposées restent candidates tant que npm ci et la compatibilité n'ont pas été validés.

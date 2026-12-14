@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.local/
+.env
+.env.*
+!.env.example
+.dev.vars
+.wrangler/
+*.sqlite
+*.sqlite-*
+playwright-report/
+test-results/

@@ -1,0 +1,57 @@
+{
+  "name": "hotel-management",
+  "version": "0.1.1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26.15.0 <27"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "g0:check": "node scripts/g0-check.mjs",
+    "dev": "node scripts/dev.mjs",
+    "build": "vite build --config apps/web/vite.config.ts",
+    "start": "node apps/api/src/runtime/node.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint apps packages tests",
+    "test": "vitest run tests/g0.test.ts",
+    "test:sql": "node --test tests/sql-preflight.mjs",
+    "test:e2e": "playwright test",
+    "demo:init": "node scripts/init-demo.ts",
+    "worker:check": "wrangler deploy --dry-run --outdir .local/worker-build",
+    "worker:local": "wrangler dev --local",
+    "worker:migrate:local": "wrangler d1 migrations apply hotel-management-db --local"
+  },
+  "dependencies": {
+    "@hono/node-server": "1.19.19",
+    "hono": "4.13.23",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router": "7.18.7",
+    "better-auth": "1.7.30",
+    "@better-auth/drizzle-adapter": "1.7.30",
+    "better-sqlite3": "13.2.0",
+    "drizzle-orm": "0.45.4",
+    "zod": "4.1.12"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "@vitejs/plugin-react": "5.1.1",
+    "tailwindcss": "4.3.5",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.2.3",
+    "@types/better-sqlite3": "9.6.0",
+    "vitest": "5.1.2",
+    "wrangler": "4.173.1",
+    "drizzle-kit": "0.31.11",
+    "@playwright/test": "1.66.0",
+    "eslint": "9.39.1",
+    "typescript-eslint": "8.46.3"
+  }
+}
